@@ -6,9 +6,9 @@
 
 \subsection{The CLEAR Framework for Deployment Governance}
 
-For organizations to move beyond pilots, they require a holistic evaluation across what is known as the \keyword{CLEAR dimensions}~\citep{beyond_accuracy}:
+Moving from pilots to production-grade deployment requires holistic evaluation across multiple dimensions simultaneously. Drawing on the multi-dimensional framework proposed by \citet{beyond_accuracy} and corroborated by practitioner reports~\citep{aws_evaluating_agents, production_ready_agentic}, we synthesize and name five recurring evaluation dimensions as the \keyword{CLEAR framework}. CLEAR is a conceptual synthesis proposed in this survey to organize the deployment-readiness criteria that appear most consistently across the literature; it is not yet an established industry standard or a formally validated assessment instrument. The five dimensions are:
 
-\begin{description}[style=nextline,leftmargin=1em]
+\begin{description}
     \item[C --- Cost per task] (absolute and normalized): Not just the raw cost of API calls and compute, but the cost normalized by task complexity and success rate. CNA provides the standard metric.
     \item[L --- Latency] (time to first token, end-to-end response): Not just average latency, but the full distribution---including P95 and P99 latency, which determine whether the agent meets SLA requirements. Time-to-first-token (TTFT) and total response time both impact real-time usability.
     \item[E --- Efficacy and accuracy] (trajectory-level, not outcome-only): Moving beyond binary success metrics to evaluate the complete execution path. This includes the Agent GPA decomposition (Goal-Plan-Action) and trajectory coherence metrics.
@@ -20,20 +20,47 @@ Figure~\ref{fig:clear_radar} visualizes the CLEAR framework as a radar chart, co
 
 \begin{figure}[htbp]
 \centering
-\input{figures/clear_radar}
+\resizebox{0.84\columnwidth}{!}{\input{figures/clear_radar}}
 \caption{The CLEAR framework radar chart, comparing an ideal agent profile (high scores across all dimensions) against a typical production agent (with notable gaps in Adherence and Resilience).}
 \label{fig:clear_radar}
 \end{figure}
 
 No single dimension is sufficient. An agent that scores well on accuracy but fails on adherence is not enterprise-ready. An agent that is fast but unreliable is not deployable. The CLEAR framework requires assessment across all five dimensions before deployment.
 
+\subsection{An Evaluation Readiness Maturity Model}
+
+Organizations and research teams operate at widely varying levels of evaluation sophistication. To support structured improvement, we propose an \keyword{Evaluation Readiness Maturity Model} (ERMM) defining five progressive levels of agentic evaluation practice, from basic outcome measurement to continuous risk-weighted assessment. The model is intended as a diagnostic and planning tool, not a compliance checklist---advancing one level provides meaningful improvement regardless of where a team currently sits. Table~\ref{tab:ermm} defines each level.
+
+\begin{table}[htbp]
+\centering
+\caption{Evaluation Readiness Maturity Model (ERMM): five levels of agentic AI evaluation practice, with characteristics and diagnostic criteria for each level.}
+\label{tab:ermm}
+\fontsize{6}{6.8}\selectfont
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{0.92}
+\begin{tabularx}{1 \columnwidth}{@{}c l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Level} & \textbf{Name} & \textbf{Characteristics} & \textbf{Diagnostic Criteria} \\
+\midrule
+L0 & Outcome-Only & Binary pass/fail and black-box accuracy only & No trajectory logging; single accuracy value \\
+L1 & Pillar-Aware & At least two pillars evaluated separately & Tool and model scores separated; no cost reporting \\
+L2 & Trajectory-Enabled & Execution traces logged; GPA decomposition applied & Step-level failures diagnosable from traces \\
+L3 & Multi-Dimensional & All CLEAR dimensions assessed; CNA tracked & Cost, latency, adherence, and resilience measured \\
+L4 & Adaptive & Continuous, risk-weighted evaluation; HITL calibration; horizon tracking & Scenario manifold with risk weights; judge stress tests; refresh cycle \\
+\bottomrule
+\end{tabularx}
+\renewcommand{\arraystretch}{1}
+\end{table}
+
+Most published research operates at L0--L1. Most production deployments have not yet reached L2, which requires trajectory instrumentation as a prerequisite. The ERMM is not prescriptive about rate of advancement: moving from L0 to L1 is more impactful for a low-risk workflow than moving from L3 to L4, and organizations should triage by the consequences of evaluation failure in their deployment context. The model's primary value is a shared vocabulary for diagnosing where evaluation gaps exist and a concrete roadmap for closing them.
+
 \subsection{Simulation-Based Testing: Synthetic Users and Multi-Turn Stability}
 
-A significant challenge in agent development is proving readiness for production before the agent encounters real users. Tools like \keyword{ArkSim} have emerged to facilitate multi-turn conversation simulation between agents and synthetic users~\citep{agent_eval_framework}.
+A significant challenge in agent development is proving readiness for production before the agent encounters real users. Tools like \keyword{ArkSim} have emerged to facilitate multi-turn conversation simulation between agents and synthetic users~\citep{arksim_primary}.
 
 ArkSim, an open-source framework designed for LangChain and LangGraph agents, integrates evaluations into the developer workflow via CI/CD platforms. This allows for the detection of regressions and failures early in the lifecycle. Multi-turn simulation is particularly effective for testing:
 
-\begin{itemize}[nosep]
+\begin{itemize}
     \item \textbf{Context loss during long interactions}: Whether the agent maintains awareness of constraints and information established in early turns.
     \item \textbf{Unexpected conversation paths}: Scenarios that emerge only after several turns of interaction and would not be captured by single-turn evaluation.
     \item \textbf{Idempotency}: The ability of an agent to handle retries safely without causing unintended side effects, such as duplicating a purchase or a data entry.
@@ -48,7 +75,7 @@ Human-in-the-loop (HITL) processes remain essential to audit evaluation results 
 
 The practical approach is a \keyword{layered evaluation strategy}:
 
-\begin{enumerate}[nosep]
+\begin{enumerate}
     \item \textbf{Automated evaluation} for structured, verifiable outputs: Format compliance, factual accuracy against known sources, constraint violation detection.
     \item \textbf{LLM-as-a-Judge} for scalable quality assessment: Reasoning coherence, output quality, decision appropriateness---calibrated against human judgments.
     \item \textbf{Agent-as-a-Judge} for complex, multi-step evaluations: Where fine-grained feedback on specific reasoning steps and tool interactions is required.

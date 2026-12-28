@@ -1,4 +1,5 @@
 % Cost-Normalized Accuracy Comparison Across Architectures
+\resizebox{0.96\textwidth}{!}{%
 \begin{tikzpicture}
 \begin{axis}[
     ybar,
@@ -18,8 +19,8 @@
     every axis plot/.append style={fill opacity=0.85},
     grid=major,
     grid style={gray!20},
-    title={\textbf{Architecture Comparison: Efficacy, Cost, and CNA}},
-    title style={font=\normalsize, text=alchedark}
+    %title={\textbf{Architecture Comparison: Efficacy, Cost, and CNA}},
+    %title style={font=\normalsize, text=alchedark}
 ]
 
 % Efficacy (task success rate)
@@ -40,3 +41,4 @@
 \legend{Efficacy, Cost Efficiency, CNA}
 \end{axis}
 \end{tikzpicture}
+}
