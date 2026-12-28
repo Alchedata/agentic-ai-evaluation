@@ -1,4 +1,5 @@
 % Four-Pillar Model for Agent Assessment
+\resizebox{0.96\textwidth}{!}{%
 \begin{tikzpicture}[
     pillar/.style={
         rectangle, rounded corners=6pt, minimum width=3.2cm, minimum height=4.8cm,
@@ -51,7 +52,7 @@
 \node[metric=pillar4] at (11.4, -2.0) {Least-Privilege\\Compliance};
 
 % Top label
-\node[font=\Large\bfseries, text=alchedark] at (5.7, 3.2) {Agent Assessment Framework (AAF)};
+% \node[font=\Large\bfseries, text=alchedark] at (5.7, 3.2) {Agent Assessment Framework (AAF)};
 
 % Foundation bar
 \fill[alchedark!80, rounded corners=4pt] (-1.8,-3.0) rectangle (13.2,-2.6);
@@ -64,3 +65,4 @@
 \draw[arr] (11.4, -2.4) -- (11.4, -2.6);
 
 \end{tikzpicture}
+}
