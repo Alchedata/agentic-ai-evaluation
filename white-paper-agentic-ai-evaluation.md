@@ -441,9 +441,9 @@ AgentScope is particularly relevant for organizations deploying multi-agent syst
 
 #### Evaluation-Agent (Vchitect/Evaluation-Agent)
 
-The Evaluation-Agent framework, developed by the Vchitect team and recognized with an ACL 2025 Oral and Award, is tailored for evaluating visual generative models (image and video generation) using human-like, multi-round strategies. It represents a domain-specific application of the Agent-as-a-Judge paradigm described in Section IV.
+The Evaluation-Agent framework, developed by the Vchitect team and recognized with an ACL 2025 Oral presentation and SAC Highlights Award, is tailored for evaluating visual generative models (image and video generation) using human-like, multi-round strategies. It represents a domain-specific application of the Agent-as-a-Judge paradigm described in Section IV.
 
-Rather than relying on single-pass scoring, the Evaluation-Agent engages in multi-round evaluation—asking follow-up questions, requesting clarifications, and progressively refining its assessment. This mirrors the way human evaluators approach complex judgments, and has been shown to produce evaluations that align more closely with human expert assessments.
+Rather than relying on single-pass scoring, the Evaluation-Agent engages in multi-round evaluation—asking follow-up questions, requesting clarifications, and progressively refining its assessment. This mirrors the way human evaluators approach complex judgments. Its authors report that it reduces evaluation time to about 10% of that of traditional methods with comparable results, validated against existing benchmarks (VBench and T2I-CompBench) rather than against human expert ratings.
 
 Key features include:
 - **Multi-round evaluation**: Iterative assessment that refines judgments through follow-up queries and clarifications.
